@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('sea.jpg') no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+/* ================= HEADER ================= */
+header{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 99;
+}
+
+.logo{
+    font-size: 2em;
+    color: #fff;
+}
+
+.navigation a{
+    margin-left: 40px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.btnlogin-popup{
+    margin-left: 40px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1000;
+}
+
+.btnlogin-popup:hover{
+    background: #fff;
+    color: #162938;
+}
+
+/* ================= WRAPPER ================= */
+.wrapper{
+    width: 420px;
+    height: 650px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    transform: scale(0);
+    transition: transform 0.5s ease;
+    z-index: 999;
+}
+
+.wrapper.active-popup{
+    transform: scale(1);
+}
+
+.wrapper .form-box{
+    padding: 40px;
+}
+
+.form-box h2{
+    text-align: center;
+}
+
+/* ================= INPUT BOX ================= */
+.input-box{
+    position: relative;
+    border-bottom: 2px solid #162938;
+    margin: 20px 0;
+}
+
+.input-box input{
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 10px 5px;
+    color: #162938;
+}
+
+/* Floating label */
+.input-box label{
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: 0.5s;
+    color: #162938;
+}
+
+/* ✅ FIX: label moves up even for saved/autofill values */
+.input-box input:focus ~ label,
+.input-box input:not(:placeholder-shown) ~ label,
+.input-box input:-webkit-autofill ~ label {
+    top: -5px;
+    font-size: 0.8em;
+}
+
+/* ================= ICON ================= */
+.icon{
+    position: absolute;
+    right: 5px;
+    top: 10px;
+    color: #162938;
+}
+
+/* ================= BUTTON ================= */
+.btn{
+    width: 100%;
+    padding: 10px;
+    background: #162938;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ================= LOGIN / REGISTER LINK ================= */
+.login-register{
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* ================= TOGGLE FORMS ================= */
+.form-box.register{
+    display: none;
+}
+
+.wrapper.active .login{
+    display: none;
+}
+
+.wrapper.active .register{
+    display: block;
+}
+
+/* ================= CLOSE ICON ================= */
+.icon-close{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    background: #162938;
+    color: #fff;
+    font-size: 1.8em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom-left-radius: 20px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* ================= REMOVE AUTOFILL BACKGROUND ================= */
+.input-box input:-webkit-autofill,
+.input-box input:-webkit-autofill:hover,
+.input-box input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    -webkit-text-fill-color: #162938 !important;
+    transition: background-color 5000s ease-in-out 0s;
+}

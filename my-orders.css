@@ -1,0 +1,77 @@
+body{
+  font-family: Poppins, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+}
+
+.header{
+  background: #ee7b07;
+  color: white;
+  padding: 15px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-btn{
+  color: white;
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
+.orders-container{
+  padding: 40px 60px;
+}
+
+.order-card{
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.order-card h4{
+  margin-bottom: 10px;
+}
+
+.order-items{
+  font-size: 0.9em;
+  margin-bottom: 10px;
+}
+
+.order-total{
+  font-weight: bold;
+  color: #e36b05;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  margin-left: 5px;
+}
+
+.status.Pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.Delivered {
+  background: #d4edda;
+  color: #155724;
+}
+
+.cancel-btn {
+  margin-top: 10px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #e60000;
+}

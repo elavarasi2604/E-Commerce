@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders | ShopNow</title>
+  <link rel="stylesheet" href="my-orders.css">
+</head>
+<body>
+
+<header class="header">
+  <h2>ShopNow</h2>
+  <a href="home.html" class="back-btn">⬅ Back to Home</a>
+</header>
+
+<div class="orders-container">
+  <h2>My Orders</h2>
+  <div id="ordersList"></div>
+</div>
+
+<!-- Firebase init (SAME CONFIG YOU ALREADY USE) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC8MUZNnVwUGbocrPhGuGEZKLZM7iWMPiM",
+    authDomain: "shopnow-41e7e.firebaseapp.com",
+    projectId: "shopnow-41e7e",
+    storageBucket: "shopnow-41e7e.firebasestorage.app",
+    messagingSenderId: "440575913124",
+    appId: "1:440575913124:web:e2c7800ae871f73af54a31"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  window.auth = getAuth(app);
+  window.db = getFirestore(app);
+</script>
+
+<script type="module" src="my-orders.js"></script>
+</body>
+</html>

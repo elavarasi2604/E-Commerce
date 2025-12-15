@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout | ShopNow</title>
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+<header class="header">
+  <h2>ShopNow</h2>
+</header>
+
+<div class="checkout-container">
+
+  <!-- LEFT COLUMN -->
+  <div class="checkout-left">
+    <div class="checkout-card">
+      <h3>Shipping Details</h3>
+
+      <form class="checkout-form">
+        <input type="text" placeholder="Full Name" required>
+        <input type="text" placeholder="Address" required>
+        <input type="text" placeholder="City" required>
+        <input type="text" placeholder="Pincode" required>
+
+        <h3>Payment Method</h3>
+
+        <div class="payment-methods">
+        <div class="payment-row">
+            <input type="radio" name="payment" checked>
+            <label>UPI (Google Pay / PhonePe)</label>
+        </div>
+
+        <div class="payment-row">
+            <input type="radio" name="payment">
+            <label>Debit / Credit Card</label>
+        </div>
+
+        <div class="payment-row">
+            <input type="radio" name="payment">
+            <label>Cash on Delivery</label>
+        </div>
+        </div>
+
+
+        <button type="submit">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="checkout-right">
+    <div class="summary-card">
+      <h3>Order Summary</h3>
+
+      <div id="summaryItems"></div>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="totalAmount">₹0</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC8MUZNnVwUGbocrPhGuGEZKLZM7iWMPiM",
+    authDomain: "shopnow-41e7e.firebaseapp.com",
+    projectId: "shopnow-41e7e",
+    storageBucket: "shopnow-41e7e.firebasestorage.app",
+    messagingSenderId: "440575913124",
+    appId: "1:440575913124:web:e2c7800ae871f73af54a31"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  window.db = getFirestore(app);
+  window.auth = getAuth(app);
+  
+  console.log("Firebase initialized", window.db);
+</script>
+
+<script type="module" src="checkout.js"></script>
+
+</body>
+</html>
+

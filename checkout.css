@@ -1,0 +1,126 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  background: #f4f6f8;
+}
+
+/* Header */
+.header{
+  background: #e36b05;
+  color: white;
+  padding: 18px 80px;
+}
+
+/* Layout */
+.checkout-container{
+  max-width: 1100px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+/* Left & Right */
+.checkout-left,
+.checkout-right{
+  display: flex;
+}
+
+/* Cards */
+.checkout-card,
+.summary-card{
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  width: 100%;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+/* Inputs */
+.checkout-form input{
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.checkout-form input:focus{
+  outline: none;
+  border-color: #e36b05;
+}
+
+/* Payment */
+/* ===== FORCE PAYMENT ALIGNMENT (FINAL FIX) ===== */
+
+.payment-methods{
+  margin-top: 10px;
+}
+
+.payment-row{
+  display: grid;
+  grid-template-columns: 20px auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.payment-row input{
+  margin: 0;
+  accent-color: #e36b05;
+}
+
+.payment-row label{
+  margin: 0;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+
+/* Button */
+.checkout-form button{
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #e36b05, #ff8c1a);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.05em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.checkout-form button:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(227,107,5,0.4);
+}
+
+/* Order Summary */
+.summary-item{
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.summary-total{
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #ddd;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 900px){
+  .checkout-container{
+    grid-template-columns: 1fr;
+  }
+}

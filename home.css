@@ -1,0 +1,294 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: #f9fafb; /* lighter background for balance */
+}
+
+/* ================= HEADER ================= */
+.header{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #e36b05; /* refined orange */
+    color: white;
+    padding: 15px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo{
+    font-size: 1.8em;
+}
+
+.nav a{
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+.logout-btn{
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #ff4d4d;
+    color: white;
+}
+
+/* ================= HERO ================= */
+.hero{
+    margin-top: 100px;
+    height: 350px;
+    background: linear-gradient(to right, #e8620a, #e15809);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1{
+    font-size: 3em;
+}
+
+.hero p{
+    margin: 15px 0;
+}
+
+.shop-btn{
+    padding: 12px 25px;
+    background: #ff9800;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+/* ================= MAIN LAYOUT ================= */
+.main-container{
+    display: flex;
+    margin-top: 40px;
+    padding: 20px 60px;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    width: 220px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.sidebar h3{
+    margin-bottom: 15px;
+}
+
+.sidebar ul{
+    list-style: none;
+}
+
+.sidebar li{
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar li:hover,
+.sidebar li.active{
+    background: #e06908;
+    color: white;
+}
+
+/* ================= PRODUCTS ================= */
+.products{
+    flex: 1;
+    margin-left: 30px;
+}
+
+.products h2{
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 30px;
+  align-items: stretch; /* makes all cards equal height */
+}
+
+/* Product Card */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* push button to bottom */
+  height: 420px; /* SAME HEIGHT FOR ALL */
+}
+
+
+/* Badge */
+.cart-badge{
+    background: white;
+    color: #e36b05;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+
+/* Product Image */
+.card img {
+  width: 100%;
+  height: 200px;          /* fixed height */
+  object-fit: contain;   /* no stretch */
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+
+/* Card Text */
+.card h3 {
+  font-size: 16px;
+  text-align: center;
+  margin: 8px 0;
+  min-height: 40px; /* keeps names aligned */
+}
+
+.card p {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+
+/* Card Button */
+.card button {
+  margin-top: auto; /* pushes button to bottom */
+  padding: 12px;
+  border-radius: 10px;
+  background: #e46c0a;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.card button:hover {
+  background: #cf5f05;
+}
+
+/* Hover Effects */
+.shop-btn:hover,
+.logout-btn:hover{
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+/* ================= FOOTER ================= */
+.footer{
+    background: #c56505;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.search-bar{
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    width: 200px;
+}
+
+.nav-link{
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    padding-bottom: 4px;
+}
+
+.nav-link.active{
+    border-bottom: 2px solid white;
+    font-weight: 600;
+}
+
+/* ===== STICKY HEADER EFFECT ===== */
+.header{
+    transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.header.scrolled{
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    background: #d95f04; /* slightly darker on scroll */
+}
+
+/* ===== MOBILE NAV ===== */
+.menu-toggle{
+    display: none;
+    font-size: 2em;
+    cursor: pointer;
+    color: white;
+}
+
+/* Mobile view */
+@media (max-width: 768px){
+    .menu-toggle{
+        display: block;
+    }
+
+    .nav{
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: #e36b05;
+        flex-direction: column;
+        padding: 15px;
+        border-radius: 10px;
+        display: none;
+    }
+
+    .nav.active{
+        display: flex;
+    }
+
+    .nav a{
+        margin: 10px 0;
+    }
+}
+
+/* ===== BREADCRUMB ===== */
+.breadcrumb{
+    margin-top: 90px;
+    padding: 10px 80px;
+    background: #fff3e8;
+    font-size: 0.9em;
+}
+
+.breadcrumb a{
+    text-decoration: none;
+    color: #e36b05;
+    font-weight: 600;
+}
+
+.breadcrumb span{
+    margin-left: 5px;
+    color: #555;
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home | ShopNow</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<header class="header">
+    <h2 class="logo">ShopNow</h2>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <nav class="nav" id="navMenu">
+        <a href="home.html" class="nav-link active">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+
+        <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Search products..." 
+        class="search-bar"
+        >
+
+        <a href="cart.html">Cart (<span id="cartCount" class="cart-badge">0</span>) </a>
+        <a href="my-orders.html" class="nav-link">My Orders</a>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </nav>
+</header>
+
+<div class="breadcrumb">
+    <a href="home.html">Home</a>
+    <span id="breadcrumbPage"></span>
+</div>
+
+<section class="hero">
+    <h1>Welcome to ShopNow 🛒</h1>
+    <p>Your one-stop destination for smart shopping</p>
+    <button class="shop-btn">Shop Now</button>
+</section>
+
+<main class="main-container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <h3>Categories</h3>
+        <ul>
+            <li class="category active" data-category="all" onclick="goToProducts('all')">All</li>
+            <li class="category" data-category="electronics" onclick="goToProducts('electronics')">Electronics</li>
+            <li class="category" data-category="fashion" onclick="goToProducts('fashion')">Fashion</li>
+            <li class="category" data-category="footwear" onClick="goToProducts('footwear')">Footwear</li>
+            <li class="category" data-category="accessories" onClick="goToProducts('accessories')">Accessories</li>
+        </ul>
+    </aside>
+
+    <!-- PRODUCTS -->
+    <section class="products">
+        <h2>Products</h2>
+        <div class="product-grid" id="productGrid">
+            <!-- Products loaded by JS -->
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <p>© 2025 ShopNow. All rights reserved.</p>
+</footer>
+
+<script type="module" src="home.js"></script>
+
+</body>
+</html>

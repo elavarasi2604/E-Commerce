@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-commerce Login & Signup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2 class="logo">ShopNow</h2>
+    <nav class="navigation">
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <button class="btnlogin-popup">Login</button>
+    </nav>
+</header>
+
+<div class="wrapper">
+
+    <!-- Close Icon -->
+    <span class="icon-close">
+        <ion-icon name="close-outline"></ion-icon>
+    </span>
+
+    <!-- ================= LOGIN ================= -->
+    <div class="form-box login">
+        <h2>Login</h2>
+        <form>
+
+            <!-- Email -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                <input type="email" required placeholder=" ">
+                <label>Email</label>
+            </div>
+
+            <!-- Password -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                <input type="password" minlength="6" required placeholder=" ">
+                <label>Password</label>
+            </div>
+
+            <!-- Phone -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="call-outline"></ion-icon></span>
+                <input type="tel"
+                       pattern="[0-9]{10}"
+                       inputmode="numeric"
+                       maxlength="10"
+                       title="Enter 10 digit mobile number"
+                       required placeholder=" ">
+                <label>Mobile Number</label>
+            </div>
+
+            <!-- Username -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+                <input type="text"
+                       pattern="[A-Za-z0-9_]+"
+                       title="Only letters & numbers allowed"
+                       required placeholder=" ">
+                <label>Username</label>
+            </div>
+
+            <!-- City -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="location-outline"></ion-icon></span>
+                <input type="text"
+                       pattern="[A-Za-z ]+"
+                       title="Only letters allowed"
+                       required placeholder=" ">
+                <label>City</label>
+            </div>
+
+            <!-- Country -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="globe-outline"></ion-icon></span>
+                <input type="text"
+                       pattern="[A-Za-z ]+"
+                       title="Only letters allowed"
+                       required placeholder=" ">
+                <label>Country</label>
+            </div>
+
+            <div class="remember-forgot">
+                <label><input type="checkbox"> Remember me</label>
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+
+            <div class="login-register">
+                <p>Don't have an account?
+                    <a href="#" class="register-link">Register</a>
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <!-- ================= REGISTER ================= -->
+    <div class="form-box register">
+        <h2>Registration</h2>
+        <form>
+
+            <!-- First Name -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+                <input type="text"
+                       pattern="[A-Za-z ]+"
+                       required>
+                <label>First Name</label>
+            </div>
+
+            <!-- Last Name -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="person-outline"></ion-icon></span>
+                <input type="text"
+                       pattern="[A-Za-z ]+"
+                       required>
+                <label>Last Name</label>
+            </div>
+
+            <!-- Username -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="person-circle-outline"></ion-icon></span>
+                <input type="text"
+                       pattern="[A-Za-z0-9_]+"
+                       required>
+                <label>Username</label>
+            </div>
+
+            <!-- Email -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                <input type="email" required>
+                <label>Email</label>
+            </div>
+
+            <!-- Phone -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="call-outline"></ion-icon></span>
+                <input type="tel"
+                       pattern="[0-9]{10}"
+                       inputmode="numeric"
+                       maxlength="10"
+                       required>
+                <label>Mobile Number</label>
+            </div>
+
+            <!-- Password -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                <input type="password" minlength="6" required>
+                <label>Password</label>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="input-box">
+                <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                <input type="password" minlength="6" required>
+                <label>Confirm Password</label>
+            </div>
+
+            <div class="remember-forgot">
+                <label>
+                    <input type="checkbox" required>
+                    I agree to Terms & Conditions
+                </label>
+            </div>
+
+            <button type="submit" class="btn">Register</button>
+
+            <div class="login-register">
+                <p>Already have an account?
+                    <a href="#" class="login-link">Login</a>
+                </p>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<!-- Ionicons -->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC8MUZNnVwUGbocrPhGuGEZKLZM7iWMPiM",
+    authDomain: "shopnow-41e7e.firebaseapp.com",
+    projectId: "shopnow-41e7e",
+    storageBucket: "shopnow-41e7e.firebasestorage.app",
+    messagingSenderId: "440575913124",
+    appId: "1:440575913124:web:e2c7800ae871f73af54a31"
+  };
+
+  window.app = initializeApp(firebaseConfig);
+  window.auth = getAuth(app);
+  window.db = getFirestore(app);
+</script>
+
+<!-- Your JS -->
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

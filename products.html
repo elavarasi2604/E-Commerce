@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products | ShopNow</title>
+    <link rel="stylesheet" href="products.css">
+</head>
+<body>
+
+<header class="header">
+    <h2 class="logo">ShopNow</h2>
+
+    <nav class="nav">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link active">Products</a>
+        <a href="cart.html">
+            Cart <span id="cartCount" class="cart-badge">0</span>
+        </a>
+    </nav>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <a href="home.html">Home</a>
+    <span> / Products</span>
+</div>
+
+<main class="main-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h3>Categories</h3>
+        <ul>
+            <li class="category active" data-category="all">All</li>
+            <li class="category" data-category="electronics">Electronics</li>
+            <li class="category" data-category="fashion">Fashion</li>
+            <li class="category" data-category="footwear">Footwear</li>
+        </ul>
+    </aside>
+
+    <!-- Products -->
+    <section class="products">
+        <h2>All Products</h2>
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+</main>
+
+<script src="products.js"></script>
+</body>
+</html>

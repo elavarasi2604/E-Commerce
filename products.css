@@ -1,0 +1,113 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: #f9fafb;
+}
+
+/* Header */
+.header{
+    background: #e36b05;
+    padding: 15px 80px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav a{
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.nav-link.active{
+    border-bottom: 2px solid white;
+    font-weight: 600;
+}
+
+/* Breadcrumb */
+.breadcrumb{
+    padding: 10px 80px;
+    background: #fff3e8;
+}
+
+/* Layout */
+.main-container{
+    display: flex;
+    padding: 30px 80px;
+}
+
+/* Sidebar */
+.sidebar{
+    width: 220px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.sidebar li{
+    list-style: none;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.sidebar li.active,
+.sidebar li:hover{
+    background: #e36b05;
+    color: white;
+}
+
+/* Products */
+.products{
+    flex: 1;
+    margin-left: 30px;
+}
+
+.product-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+/* Card */
+.card{
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.card img{
+    width: 100%;
+    height: auto;
+}
+
+.card button{
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    background: #df6609;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Cart Badge */
+.cart-badge{
+    background: white;
+    color: #e36b05;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-weight: bold;
+}
